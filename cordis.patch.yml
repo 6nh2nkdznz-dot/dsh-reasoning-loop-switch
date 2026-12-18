@@ -1,0 +1,29 @@
+# 把思考链循环熔断装进任何安装本 bundle 的 profile。
+#
+# entry id 必须与包名一致，否则会和无关插件撞名；id 那一行不能带行尾注释，
+# 加载器按字面匹配这一行。
+- insert:
+    - id: dsh-reasoning-loop-switch
+      name: 'dsh-reasoning-loop-switch'
+      config:
+        enabled: true
+        # 推理文本累计到这个长度才开始判重，避免开头几句就误触。
+        minChars: 1200
+        # 判重窗口：只看最近这么多字符，同时限制熔断时的内存占用。
+        windowChars: 8000
+        # 每新增这么多字符重算一次判重指标。
+        checkEvery: 400
+        # 滚动切片的长度，用于唯一率与重复覆盖率。
+        gramSize: 48
+        # 窗口尾部这么多字符若在窗口前部原样出现过，判为逐字复读。
+        repeatChars: 320
+        # 切片唯一率低于该值即判为整体低多样性。
+        uniqueFloor: 0.45
+        # 被重复切片覆盖的字符占比达到该值即判为循环，含"每隔几句重复一遍"。
+        dupFloor: 0.42
+        # 连续命中这么多次才熔断，抑制单点抖动。
+        confirmCount: 2
+        # 同一个 step 里最多熔断重试几次，防止切换后仍然循环时无限重试。
+        retryBudget: 2
+        # 熔断后使用的推理语言。
+        targetLanguage: en

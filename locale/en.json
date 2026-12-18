@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Reasoning Loop Breaker",
+    "description": "Watches the reasoning stream of every turn. When the chain starts repeating the same or near-identical passages — including intermittent loops that restate a passage every few sentences — the current attempt is cut immediately, the turn retries in English, keeps English for the rest of its steps, and returns to the default language once the turn ends.",
+    "detail": "docs/DETAIL.md"
+  }
+}
